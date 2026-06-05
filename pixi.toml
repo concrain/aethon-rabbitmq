@@ -1,0 +1,33 @@
+[workspace]
+name = "aethon-rabbitmq"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-aarch64", "linux-64", "osx-64"]
+
+[dependencies]
+python = "3.13.*"
+
+[pypi-dependencies]
+aethon-rabbitmq = { path = ".", editable = true }
+
+[feature.dev.pypi-dependencies]
+aethon-rabbitmq = { path = ".", editable = true, extras = ["all"] }
+pika = "==1.4.1"
+aio-pika = "==9.6.2"
+pytest = "==9.0.3"
+pytest-cov = "==7.1.0"
+pytest-asyncio = ">=0.23"
+pytest-timeout = ">=2.0"
+ruff = "==0.15.12"
+pyright = "==1.1.409"
+
+[environments]
+dev = { features = ["dev"], solve-group = "default" }
+
+[feature.dev.tasks]
+test = "pytest tests/unit/ -v --cov=aethon.rabbitmq --cov-report=term-missing --cov-fail-under=90"
+test-integration = "pytest tests/integration/ -v --cov=aethon.rabbitmq --cov-report=term-missing"
+lint = "ruff check src/ tests/"
+lint-fix = "ruff check --fix src/ tests/"
+typecheck = "pyright src"
+broker-up = { cmd = "docker run -d --name test-rmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management && sleep 5" }
+broker-down = { cmd = "docker rm -f test-rmq || true" }
