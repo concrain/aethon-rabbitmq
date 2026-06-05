@@ -29,5 +29,5 @@ test-integration = "pytest tests/integration/ -v --cov=aethon.rabbitmq --cov-rep
 lint = "ruff check src/ tests/"
 lint-fix = "ruff check --fix src/ tests/"
 typecheck = "pyright src"
-broker-up = { cmd = "docker run -d --name test-rmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management && sleep 5" }
+broker-up = { cmd = "docker run -d --name test-rmq -p 5673:5672 -p 15673:15672 rabbitmq:3-management && sleep 5" }
 broker-down = { cmd = "docker rm -f test-rmq || true" }
