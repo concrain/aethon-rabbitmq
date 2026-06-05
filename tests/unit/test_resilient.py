@@ -1,0 +1,254 @@
+"""Tests for ResilientConnection — sync reconnection wrapper."""
+
+from __future__ import annotations
+
+from unittest.mock import MagicMock, patch
+
+import pika
+import pika.exceptions
+import pytest
+
+from aethon.rabbitmq.config import ConnectionConfig
+from aethon.rabbitmq.resilient import ResilientConnection
+
+CONFIG = ConnectionConfig(url="amqp://guest:guest@localhost/")
+
+
+class TestResilientConnectionBasic:
+    """Basic connection lifecycle tests."""
+
+    @patch("pika.BlockingConnection")
+    def test_connection_property_connects(
+        self, mock_bc: MagicMock
+    ) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.return_value = mock_conn
+
+        resilient = ResilientConnection(CONFIG)
+        result = resilient.connection
+
+        assert result is mock_conn
+        mock_bc.assert_called_once()
+
+    @patch("pika.BlockingConnection")
+    def test_connection_reuses_open(self, mock_bc: MagicMock) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.return_value = mock_conn
+
+        resilient = ResilientConnection(CONFIG)
+        _ = resilient.connection
+        _ = resilient.connection
+
+        mock_bc.assert_called_once()
+
+    @patch("pika.BlockingConnection")
+    def test_context_manager(self, mock_bc: MagicMock) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.return_value = mock_conn
+
+        with ResilientConnection(CONFIG) as resilient:
+            _ = resilient.connection
+
+        mock_conn.close.assert_called_once()
+
+    @patch("pika.BlockingConnection")
+    def test_close_sets_none(self, mock_bc: MagicMock) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.return_value = mock_conn
+
+        resilient = ResilientConnection(CONFIG)
+        _ = resilient.connection
+        resilient.close()
+
+        assert resilient._connection is None
+
+
+class TestReconnection:
+    """Reconnection with backoff tests."""
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_reconnects_after_transient_failure(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.side_effect = [
+            pika.exceptions.StreamLostError("lost"),
+            mock_conn,
+        ]
+
+        resilient = ResilientConnection(CONFIG, max_retries=3, base_delay=0.1)
+        result = resilient.connection
+
+        assert result is mock_conn
+        assert mock_bc.call_count == 2
+        mock_sleep.assert_called_once()
+
+    @patch("pika.BlockingConnection")
+    def test_on_reconnect_fires_on_stale_connection(
+        self, mock_bc: MagicMock
+    ) -> None:
+        first_conn = MagicMock()
+        first_conn.is_open = True
+        second_conn = MagicMock()
+        second_conn.is_open = True
+        mock_bc.side_effect = [first_conn, second_conn]
+
+        callback = MagicMock()
+        resilient = ResilientConnection(CONFIG, on_reconnect=callback)
+
+        # First access — initial connect, no on_reconnect
+        _ = resilient.connection
+        callback.assert_not_called()
+
+        # Simulate connection death
+        first_conn.is_open = False
+
+        # Second access — reconnect, on_reconnect fires
+        result = resilient.connection
+        assert result is second_conn
+        callback.assert_called_once_with(second_conn)
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_exponential_backoff(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.side_effect = [
+            pika.exceptions.StreamLostError("1"),
+            pika.exceptions.StreamLostError("2"),
+            pika.exceptions.StreamLostError("3"),
+            mock_conn,
+        ]
+
+        resilient = ResilientConnection(
+            CONFIG, max_retries=5, base_delay=1.0, max_delay=10.0
+        )
+        resilient.connection
+
+        delays = [call.args[0] for call in mock_sleep.call_args_list]
+        assert delays == [1.0, 2.0, 4.0]
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_max_delay_cap(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        failures = [
+            pika.exceptions.StreamLostError(str(i)) for i in range(5)
+        ]
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.side_effect = [*failures, mock_conn]
+
+        resilient = ResilientConnection(
+            CONFIG, max_retries=6, base_delay=1.0, max_delay=5.0
+        )
+        resilient.connection
+
+        delays = [call.args[0] for call in mock_sleep.call_args_list]
+        assert all(d <= 5.0 for d in delays)
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_max_retries_exhausted_raises(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_bc.side_effect = pika.exceptions.StreamLostError("fail")
+
+        resilient = ResilientConnection(CONFIG, max_retries=3, base_delay=0.1)
+
+        with pytest.raises(ConnectionError, match="Failed to connect after 3"):
+            resilient.connection
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_on_give_up_fires_on_exhaustion(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_bc.side_effect = pika.exceptions.StreamLostError("fail")
+
+        give_up = MagicMock()
+        resilient = ResilientConnection(
+            CONFIG, max_retries=2, base_delay=0.1, on_give_up=give_up
+        )
+
+        with pytest.raises(ConnectionError):
+            resilient.connection
+
+        give_up.assert_called_once()
+        assert isinstance(
+            give_up.call_args[0][0], pika.exceptions.StreamLostError
+        )
+
+
+class TestTerminalExceptions:
+    """Terminal exceptions must not trigger retry."""
+
+    @patch("pika.BlockingConnection")
+    def test_auth_error_raises_immediately(
+        self, mock_bc: MagicMock
+    ) -> None:
+        mock_bc.side_effect = pika.exceptions.AuthenticationError(
+            0, "bad creds"
+        )
+
+        resilient = ResilientConnection(CONFIG, max_retries=5)
+
+        with pytest.raises(pika.exceptions.AuthenticationError):
+            resilient.connection
+
+        assert mock_bc.call_count == 1
+
+    @patch("pika.BlockingConnection")
+    def test_on_give_up_fires_on_terminal(
+        self, mock_bc: MagicMock
+    ) -> None:
+        mock_bc.side_effect = pika.exceptions.AuthenticationError(0, "bad")
+
+        give_up = MagicMock()
+        resilient = ResilientConnection(
+            CONFIG, max_retries=5, on_give_up=give_up
+        )
+
+        with pytest.raises(pika.exceptions.AuthenticationError):
+            resilient.connection
+
+        give_up.assert_called_once()
+
+    @patch("pika.BlockingConnection")
+    def test_incompatible_protocol_is_terminal(
+        self, mock_bc: MagicMock
+    ) -> None:
+        mock_bc.side_effect = pika.exceptions.IncompatibleProtocolError(
+            0, 0, 0, 0
+        )
+
+        resilient = ResilientConnection(CONFIG, max_retries=5)
+
+        with pytest.raises(pika.exceptions.IncompatibleProtocolError):
+            resilient.connection
+
+        assert mock_bc.call_count == 1
+
+    @patch("pika.BlockingConnection")
+    def test_probable_access_denied_is_terminal(
+        self, mock_bc: MagicMock
+    ) -> None:
+        mock_bc.side_effect = pika.exceptions.ProbableAccessDeniedError(
+            0, "denied"
+        )
+
+        resilient = ResilientConnection(CONFIG, max_retries=5)
+
+        with pytest.raises(pika.exceptions.ProbableAccessDeniedError):
+            resilient.connection
+
+        assert mock_bc.call_count == 1

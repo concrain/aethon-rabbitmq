@@ -1,0 +1,155 @@
+"""ResilientConnection — sync pika wrapper with reconnection.
+
+Requires the [sync] extra.
+Lazy import — pika is imported at call time, not module load.
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+from typing import TYPE_CHECKING, Callable
+
+if TYPE_CHECKING:
+    import pika
+
+from aethon.rabbitmq.config import ConnectionConfig
+
+logger = logging.getLogger(__name__)
+
+
+def _reconnectable_exceptions() -> tuple[type[Exception], ...]:
+    """Pika exceptions that warrant reconnection with backoff."""
+    import pika.exceptions
+
+    return (
+        pika.exceptions.ConnectionClosedByBroker,
+        pika.exceptions.StreamLostError,
+        pika.exceptions.AMQPHeartbeatTimeout,
+        pika.exceptions.ConnectionBlockedTimeout,
+    )
+
+
+def _terminal_exceptions() -> tuple[type[Exception], ...]:
+    """Pika exceptions that are terminal — no reconnection."""
+    import pika.exceptions
+
+    return (
+        pika.exceptions.AuthenticationError,
+        pika.exceptions.ProbableAuthenticationError,
+        pika.exceptions.ProbableAccessDeniedError,
+        pika.exceptions.IncompatibleProtocolError,
+        pika.exceptions.ConnectionClosedByClient,
+    )
+
+
+class ResilientConnection:
+    """Reconnecting pika wrapper with exponential backoff.
+
+    Channels die when the connection reconnects. Re-create them in the
+    on_reconnect callback, which receives the new raw connection.
+
+    NOT thread-safe. pika.BlockingConnection is not thread-safe.
+    One ResilientConnection per thread.
+    """
+
+    def __init__(
+        self,
+        config: ConnectionConfig,
+        *,
+        max_retries: int = 10,
+        base_delay: float = 1.0,
+        max_delay: float = 60.0,
+        on_reconnect: Callable[[pika.BlockingConnection], None] | None = None,
+        on_give_up: Callable[[Exception], None] | None = None,
+    ) -> None:
+        self._config = config
+        self._max_retries = max_retries
+        self._base_delay = base_delay
+        self._max_delay = max_delay
+        self._on_reconnect = on_reconnect
+        self._on_give_up = on_give_up
+        self._connection: pika.BlockingConnection | None = None
+
+    @property
+    def connection(self) -> pika.BlockingConnection:
+        """Current connection. Reconnects if closed.
+
+        WARNING: This property BLOCKS during reconnection. Each attempt
+        bounded by config.connection_timeout. Worst case with defaults:
+        10 retries * 5s timeout + backoff delays ~ 6 minutes.
+        Raises ConnectionError after max_retries exhausted.
+        """
+        if self._connection is not None and self._connection.is_open:
+            return self._connection
+
+        is_reconnect = self._connection is not None
+        self._connection = self._connect()
+
+        if is_reconnect and self._on_reconnect is not None:
+            self._on_reconnect(self._connection)
+
+        return self._connection
+
+    def _connect(self) -> pika.BlockingConnection:
+        """Connect with retry logic and exception classification."""
+        import pika as _pika
+
+        reconnectable = _reconnectable_exceptions()
+        terminal = _terminal_exceptions()
+
+        params = _pika.URLParameters(self._config.url)
+        params.heartbeat = self._config.heartbeat
+        params.blocked_connection_timeout = self._config.connection_timeout
+
+        last_exc: Exception | None = None
+
+        for attempt in range(self._max_retries):
+            try:
+                conn = _pika.BlockingConnection(params)
+                if attempt > 0:
+                    logger.info("Reconnected after %d attempts", attempt)
+                return conn
+            except terminal as exc:
+                logger.error("Terminal connection error: %s", exc)
+                if self._on_give_up:
+                    self._on_give_up(exc)
+                raise
+            except reconnectable as exc:
+                last_exc = exc
+                delay = min(
+                    self._base_delay * (2 ** attempt), self._max_delay
+                )
+                logger.warning(
+                    "Connection attempt %d/%d failed: %s. "
+                    "Retrying in %.1fs",
+                    attempt + 1,
+                    self._max_retries,
+                    exc,
+                    delay,
+                )
+                time.sleep(delay)
+
+        if self._on_give_up and last_exc:
+            self._on_give_up(last_exc)
+
+        msg = (
+            f"Failed to connect after {self._max_retries} attempts. "
+            f"Last error: {last_exc}"
+        )
+        raise ConnectionError(msg)
+
+    def close(self) -> None:
+        """Close the connection if open."""
+        if self._connection is not None and self._connection.is_open:
+            try:
+                self._connection.close()
+            except Exception:
+                pass
+        self._connection = None
+
+    def __enter__(self) -> ResilientConnection:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
