@@ -1,6 +1,6 @@
 """Async channel factory for aio-pika.
 
-Requires the [async] extra: ``pip install aethon-rabbitmq[async]``.
+Requires the [async] extra.
 Lazy import — aio-pika is imported at call time, not module load.
 """
 

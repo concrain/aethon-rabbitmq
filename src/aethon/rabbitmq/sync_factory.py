@@ -1,6 +1,6 @@
 """Sync connection and channel factories for pika.
 
-Requires the [sync] extra: ``pip install aethon-rabbitmq[sync]``.
+Requires the [sync] extra.
 Lazy import — pika is imported at call time, not module load.
 """
 
