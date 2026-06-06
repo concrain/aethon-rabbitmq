@@ -41,7 +41,7 @@ pixi run -e dev broker-down       # stop broker
 ```toml
 # pixi.toml
 [pypi-dependencies]
-aethon-rabbitmq = { version = "==0.1.0", extras = ["all"] }
+aethon-rabbitmq = { version = "==0.2.0", extras = ["all"] }
 ```
 
 Extras: `[sync]` (pika only), `[async]` (aio-pika only), `[all]` (both).
