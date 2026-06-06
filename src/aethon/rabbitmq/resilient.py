@@ -30,6 +30,22 @@ def _reconnectable_exceptions() -> tuple[type[Exception], ...]:
     )
 
 
+def reconnectable_exceptions() -> tuple[type[Exception], ...]:
+    """All exceptions callers should catch for TOCTOU retry.
+
+    Includes pika reconnectable exceptions + OS-level network errors.
+    Use in caller code instead of importing raw pika exceptions:
+
+        from aethon.rabbitmq import RECONNECTABLE_EXCEPTIONS
+        try:
+            ch.basic_publish(...)
+        except RECONNECTABLE_EXCEPTIONS:
+            ch = create_channel(conn.connection, prefetch=1)
+            ch.basic_publish(...)
+    """
+    return (*_reconnectable_exceptions(), OSError)
+
+
 def _terminal_exceptions() -> tuple[type[Exception], ...]:
     """Pika exceptions that are terminal — no reconnection."""
     import pika.exceptions

@@ -89,9 +89,13 @@ connection can die after the check. Callers should catch reconnectable
 exceptions and re-access `.connection`:
 
 ```python
+from aethon.rabbitmq import reconnectable_exceptions
+
+RECONNECTABLE = reconnectable_exceptions()  # call once at module level
+
 try:
     ch.basic_publish(exchange="", routing_key=queue, body=msg)
-except (StreamLostError, ConnectionClosedByBroker):
+except RECONNECTABLE:
     ch = create_channel(conn.connection, prefetch=1)
     ch.basic_publish(exchange="", routing_key=queue, body=msg)
 ```
