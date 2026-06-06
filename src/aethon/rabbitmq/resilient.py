@@ -117,18 +117,29 @@ class ResilientConnection:
                 raise
             except reconnectable as exc:
                 last_exc = exc
-                delay = min(
-                    self._base_delay * (2 ** attempt), self._max_delay
-                )
-                logger.warning(
-                    "Connection attempt %d/%d failed: %s. "
-                    "Retrying in %.1fs",
-                    attempt + 1,
-                    self._max_retries,
-                    exc,
-                    delay,
-                )
-                time.sleep(delay)
+            except OSError as exc:
+                # ConnectionRefusedError, ConnectionResetError, etc.
+                # Broker unreachable — transient, retry with backoff.
+                last_exc = exc
+            except Exception as exc:
+                # Unknown exception — fire on_give_up and re-raise.
+                logger.error("Unexpected connection error: %s", exc)
+                if self._on_give_up:
+                    self._on_give_up(exc)
+                raise
+
+            delay = min(
+                self._base_delay * (2 ** attempt), self._max_delay
+            )
+            logger.warning(
+                "Connection attempt %d/%d failed: %s. "
+                "Retrying in %.1fs",
+                attempt + 1,
+                self._max_retries,
+                last_exc,
+                delay,
+            )
+            time.sleep(delay)
 
         if self._on_give_up and last_exc:
             self._on_give_up(last_exc)
