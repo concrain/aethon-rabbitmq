@@ -187,7 +187,7 @@ flowchart TD
 |---|---|---|---|
 | `url` | `str` | — | AMQP URI |
 | `heartbeat` | `int` | `60` | Heartbeat interval (seconds). 0 disables. |
-| `connection_timeout` | `float` | `5.0` | Initial TCP connection timeout |
+| `connection_timeout` | `float` | `5.0` | TCP socket timeout (maps to pika `socket_timeout`, aio-pika `timeout`) |
 
 ### ResilientConnection
 

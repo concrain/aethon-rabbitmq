@@ -95,12 +95,12 @@ class ResilientConnection:
         """Connect with retry logic and exception classification."""
         import pika as _pika
 
+        from aethon.rabbitmq.sync_factory import _build_params
+
         reconnectable = _reconnectable_exceptions()
         terminal = _terminal_exceptions()
 
-        params = _pika.URLParameters(self._config.url)
-        params.heartbeat = self._config.heartbeat
-        params.blocked_connection_timeout = self._config.connection_timeout
+        params = _build_params(self._config)
 
         last_exc: Exception | None = None
 

@@ -15,18 +15,30 @@ if TYPE_CHECKING:
 from aethon.rabbitmq.config import ConnectionConfig
 
 
-def create_connection(config: ConnectionConfig) -> pika.BlockingConnection:
-    """Create a bare pika BlockingConnection from config.
+def _build_params(config: ConnectionConfig) -> pika.URLParameters:
+    """Build pika URLParameters from config. Single construction site (§22).
 
-    No reconnection logic — use ResilientConnection (Phase C) for that.
-    Useful for integration tests, health check setup, and one-off scripts.
+    Maps connection_timeout to socket_timeout (TCP connect timeout).
+    Does NOT set blocked_connection_timeout (broker flow-control tolerance)
+    — that is a separate concern with a sensible pika default.
     """
     import pika as _pika
 
     params = _pika.URLParameters(config.url)
     params.heartbeat = config.heartbeat
-    params.blocked_connection_timeout = config.connection_timeout
-    return _pika.BlockingConnection(params)
+    params.socket_timeout = config.connection_timeout
+    return params
+
+
+def create_connection(config: ConnectionConfig) -> pika.BlockingConnection:
+    """Create a bare pika BlockingConnection from config.
+
+    No reconnection logic — use ResilientConnection for that.
+    Useful for integration tests, health check setup, and one-off scripts.
+    """
+    import pika as _pika
+
+    return _pika.BlockingConnection(_build_params(config))
 
 
 def create_channel(

@@ -65,6 +65,7 @@ class AsyncResilientConnection:
                 _aio_pika.connect_robust(
                     self._config.url,
                     heartbeat=self._config.heartbeat,
+                    timeout=self._config.connection_timeout,
                 ),
                 timeout=self._connect_timeout,
             )
