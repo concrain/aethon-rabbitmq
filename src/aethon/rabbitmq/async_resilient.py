@@ -7,6 +7,7 @@ Lazy import — aio-pika is imported at call time, not module load.
 from __future__ import annotations
 
 import asyncio
+import inspect
 import logging
 from typing import TYPE_CHECKING, Callable
 
@@ -74,7 +75,7 @@ class AsyncResilientConnection:
                 ),
                 timeout=self._connect_timeout,
             )
-        except (asyncio.TimeoutError, Exception) as exc:
+        except Exception as exc:
             if self._on_give_up:
                 self._on_give_up(exc)
             raise
@@ -85,10 +86,16 @@ class AsyncResilientConnection:
             )
 
     def _handle_reconnect(self, _conn: object) -> None:
-        """Callback for aio-pika reconnection events."""
+        """Callback for aio-pika reconnection events.
+
+        aio-pika calls this synchronously from the event loop. If the user
+        passed an async callable, schedule it as a task so it actually runs.
+        """
         logger.info("Reconnected to broker")
         if self._on_reconnect:
-            self._on_reconnect()
+            result = self._on_reconnect()
+            if inspect.isawaitable(result):
+                asyncio.ensure_future(result)
 
     async def close(self) -> None:
         """Close the connection if open."""
