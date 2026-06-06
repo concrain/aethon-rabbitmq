@@ -5,6 +5,8 @@ from __future__ import annotations
 import aio_pika
 import pytest
 
+from aethon.rabbitmq.async_factory import create_async_channel
+from aethon.rabbitmq.async_resilient import AsyncResilientConnection
 from aethon.rabbitmq.config import ConnectionConfig
 from aethon.rabbitmq.sync_factory import create_channel, create_connection
 
@@ -34,15 +36,13 @@ class TestSyncRoundTrip:
 
 @pytest.mark.timeout(15)
 class TestAsyncRoundTrip:
-    """Async aio-pika publish/consume round trip."""
+    """Async round trip using AsyncResilientConnection + create_async_channel."""
 
     async def test_publish_consume(
         self, config: ConnectionConfig, queue_name: str
     ) -> None:
-        conn = await aio_pika.connect_robust(config.url, heartbeat=config.heartbeat)
-        try:
-            ch = await conn.channel()
-            await ch.set_qos(prefetch_count=1)
+        async with AsyncResilientConnection(config) as conn:
+            ch = await create_async_channel(conn.connection, prefetch=1)
 
             queue = await ch.declare_queue(queue_name, auto_delete=True)
 
@@ -55,5 +55,3 @@ class TestAsyncRoundTrip:
             assert msg is not None
             assert msg.body == b"hello async"
             await msg.ack()
-        finally:
-            await conn.close()

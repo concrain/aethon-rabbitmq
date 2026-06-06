@@ -192,6 +192,130 @@ class TestReconnection:
         )
 
 
+class TestOSErrorRetry:
+    """OS-level network errors retry with backoff (Phase 2 — L2)."""
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_connection_refused_retries(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.side_effect = [
+            ConnectionRefusedError("Connection refused"),
+            mock_conn,
+        ]
+
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=3, base_delay=0.1)
+        resilient = ResilientConnection(cfg)
+        result = resilient.connection
+
+        assert result is mock_conn
+        assert mock_bc.call_count == 2
+        mock_sleep.assert_called_once()
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_os_error_retries(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_bc.side_effect = [
+            OSError("Network unreachable"),
+            mock_conn,
+        ]
+
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=3, base_delay=0.1)
+        resilient = ResilientConnection(cfg)
+        result = resilient.connection
+
+        assert result is mock_conn
+        assert mock_bc.call_count == 2
+
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_unknown_exception_fires_give_up_and_raises(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_bc.side_effect = RuntimeError("something unexpected")
+
+        give_up = MagicMock()
+        resilient = ResilientConnection(CONFIG, on_give_up=give_up)
+
+        with pytest.raises(RuntimeError, match="something unexpected"):
+            resilient.connection
+
+        give_up.assert_called_once()
+        assert mock_bc.call_count == 1  # no retry
+
+
+class TestOnReconnectFailure:
+    """on_reconnect callback failure safety (Phase 3 — L3)."""
+
+    @patch("pika.BlockingConnection")
+    def test_on_reconnect_failure_closes_connection(
+        self, mock_bc: MagicMock
+    ) -> None:
+        first_conn = MagicMock()
+        first_conn.is_open = True
+        second_conn = MagicMock()
+        second_conn.is_open = True
+        mock_bc.side_effect = [first_conn, second_conn]
+
+        def bad_callback(conn: object) -> None:
+            raise ValueError("channel setup failed")
+
+        resilient = ResilientConnection(CONFIG, on_reconnect=bad_callback)
+
+        # First access — initial connect
+        _ = resilient.connection
+
+        # Simulate connection death
+        first_conn.is_open = False
+
+        # Reconnect — on_reconnect fails
+        with pytest.raises(ValueError, match="channel setup failed"):
+            _ = resilient.connection
+
+        # New connection should be closed, _connection reset to None
+        second_conn.close.assert_called_once()
+        assert resilient._connection is None
+
+    @patch("pika.BlockingConnection")
+    def test_on_reconnect_failure_allows_retry(
+        self, mock_bc: MagicMock
+    ) -> None:
+        first_conn = MagicMock()
+        first_conn.is_open = True
+        second_conn = MagicMock()
+        second_conn.is_open = True
+        third_conn = MagicMock()
+        third_conn.is_open = True
+        mock_bc.side_effect = [first_conn, second_conn, third_conn]
+
+        call_count = 0
+
+        def flaky_callback(conn: object) -> None:
+            nonlocal call_count
+            call_count += 1
+            if call_count == 1:
+                raise ValueError("first attempt fails")
+
+        resilient = ResilientConnection(CONFIG, on_reconnect=flaky_callback)
+        _ = resilient.connection
+        first_conn.is_open = False
+
+        # First reconnect fails in on_reconnect
+        with pytest.raises(ValueError):
+            _ = resilient.connection
+
+        # Second reconnect succeeds (on_reconnect works this time)
+        result = resilient.connection
+        assert result is third_conn
+
+
 class TestTerminalExceptions:
     """Terminal exceptions must not trigger retry."""
 

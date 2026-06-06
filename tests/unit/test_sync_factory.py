@@ -5,7 +5,7 @@ from __future__ import annotations
 from unittest.mock import MagicMock, patch
 
 from aethon.rabbitmq.config import ConnectionConfig
-from aethon.rabbitmq.sync_factory import create_channel, create_connection
+from aethon.rabbitmq.sync_factory import _build_params, create_channel, create_connection
 
 
 class TestCreateConnection:
@@ -44,6 +44,53 @@ class TestCreateConnection:
             params = pika.URLParameters(config.url)
             params.heartbeat = config.heartbeat
             assert params.heartbeat == 30
+
+
+class TestBuildParams:
+    """_build_params() is the single param construction site (§22 SSOT)."""
+
+    def test_maps_socket_timeout(self) -> None:
+        config = ConnectionConfig(
+            url="amqp://guest:guest@localhost/", connection_timeout=7.5
+        )
+        params = _build_params(config)
+
+        assert params.socket_timeout == 7.5
+
+    def test_maps_heartbeat(self) -> None:
+        config = ConnectionConfig(
+            url="amqp://guest:guest@localhost/", heartbeat=30
+        )
+        params = _build_params(config)
+
+        assert params.heartbeat == 30
+
+    def test_does_not_set_blocked_connection_timeout(self) -> None:
+        """blocked_connection_timeout is NOT set — that was the L1 bug."""
+        import pika
+
+        config = ConnectionConfig(url="amqp://guest:guest@localhost/")
+        params = _build_params(config)
+
+        # Should be pika's default (None), not our connection_timeout
+        default_params = pika.URLParameters(config.url)
+        assert params.blocked_connection_timeout == default_params.blocked_connection_timeout
+
+    def test_create_connection_uses_build_params(self) -> None:
+        """create_connection() delegates to _build_params() (NT1 SSOT)."""
+        config = ConnectionConfig(
+            url="amqp://guest:guest@localhost/",
+            heartbeat=42,
+            connection_timeout=3.0,
+        )
+
+        with patch(
+            "aethon.rabbitmq.sync_factory._build_params", wraps=_build_params
+        ) as spy:
+            with patch("pika.BlockingConnection"):
+                create_connection(config)
+
+            spy.assert_called_once_with(config)
 
 
 class TestCreateChannel:

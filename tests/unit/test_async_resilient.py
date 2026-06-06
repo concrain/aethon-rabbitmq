@@ -64,6 +64,25 @@ class TestAsyncResilientBasic:
         assert resilient._connection is None
 
 
+class TestDoubleConnect:
+    """connect() idempotency guard (Phase 3 — L4)."""
+
+    @patch("aio_pika.connect_robust")
+    async def test_double_connect_raises(
+        self, mock_connect: AsyncMock
+    ) -> None:
+        mock_conn = AsyncMock()
+        mock_conn.reconnect_callbacks = MagicMock()
+        mock_conn.reconnect_callbacks.add = MagicMock()
+        mock_connect.return_value = mock_conn
+
+        resilient = AsyncResilientConnection(CONFIG)
+        await resilient.connect()
+
+        with pytest.raises(RuntimeError, match="Already connected"):
+            await resilient.connect()
+
+
 class TestAsyncTimeout:
     """Startup timeout tests."""
 
