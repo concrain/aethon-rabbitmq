@@ -57,7 +57,13 @@ class AsyncResilientConnection:
         return self._connection
 
     async def connect(self) -> None:
-        """Connect to broker. Raises asyncio.TimeoutError after timeout."""
+        """Connect to broker. Raises asyncio.TimeoutError after timeout.
+
+        Raises RuntimeError if already connected — call close() first.
+        """
+        if self._connection is not None:
+            raise RuntimeError("Already connected — close first")
+
         import aio_pika as _aio_pika
 
         try:

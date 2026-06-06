@@ -87,7 +87,17 @@ class ResilientConnection:
         self._connection = self._connect()
 
         if is_reconnect and self._on_reconnect is not None:
-            self._on_reconnect(self._connection)
+            try:
+                self._on_reconnect(self._connection)
+            except Exception:
+                # on_reconnect failed — connection is open but channels
+                # are not set up. Close it so next access retries cleanly.
+                try:
+                    self._connection.close()
+                except Exception:
+                    pass
+                self._connection = None
+                raise
 
         return self._connection
 
