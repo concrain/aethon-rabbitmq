@@ -316,6 +316,40 @@ class TestOnReconnectFailure:
         assert result is third_conn
 
 
+class TestTerminalExceptionRegression:
+    """Regression guard: terminal exceptions must NEVER enter retry loop.
+
+    R7-XXII: If someone widens the exception catch to base AMQPConnectionError,
+    auth failures would retry forever. This test catches that regression by
+    verifying all three properties: fast failure, no sleep, on_give_up fires.
+    """
+
+    @pytest.mark.timeout(10)
+    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("pika.BlockingConnection")
+    def test_auth_failure_no_retry_no_sleep_give_up_fires(
+        self, mock_bc: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_bc.side_effect = pika.exceptions.AuthenticationError(
+            0, "bad credentials"
+        )
+
+        give_up = MagicMock()
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=10)
+        resilient = ResilientConnection(cfg, on_give_up=give_up)
+
+        with pytest.raises(pika.exceptions.AuthenticationError):
+            resilient.connection
+
+        # All three regression properties:
+        assert mock_bc.call_count == 1  # no retry — single attempt
+        mock_sleep.assert_not_called()  # no backoff delay
+        give_up.assert_called_once()    # on_give_up fired
+        assert isinstance(
+            give_up.call_args[0][0], pika.exceptions.AuthenticationError
+        )
+
+
 class TestTerminalExceptions:
     """Terminal exceptions must not trigger retry."""
 
