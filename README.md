@@ -189,23 +189,36 @@ flowchart TD
 | `heartbeat` | `int` | `60` | Heartbeat interval (seconds). 0 disables. |
 | `connection_timeout` | `float` | `5.0` | TCP socket timeout (maps to pika `socket_timeout`, aio-pika `timeout`) |
 
-### ResilientConnection
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `max_retries` | `int` | `10` | Max reconnection attempts |
+| `max_retries` | `int` | `10` | Max reconnection attempts (sync) |
 | `base_delay` | `float` | `1.0` | Initial backoff delay (seconds) |
 | `max_delay` | `float` | `60.0` | Maximum backoff delay cap |
-| `on_reconnect` | `Callable[[BlockingConnection], None]` | `None` | Channel re-creation hook |
-| `on_give_up` | `Callable[[Exception], None]` | `None` | Informational failure hook |
+| `connect_timeout` | `float` | `30.0` | Startup timeout for async `connect_robust()` |
+
+All tunables are env-configurable via `ConnectionConfig.from_env()`:
+
+| Env var | Config field | Default |
+|---|---|---|
+| `RABBITMQ_URL` | `url` | _(required)_ |
+| `RABBITMQ_HEARTBEAT` | `heartbeat` | `60` |
+| `RABBITMQ_CONNECT_TIMEOUT` | `connection_timeout` | `5.0` |
+| `RABBITMQ_MAX_RETRIES` | `max_retries` | `10` |
+| `RABBITMQ_RETRY_BASE_DELAY` | `base_delay` | `1.0` |
+| `RABBITMQ_RETRY_MAX_DELAY` | `max_delay` | `60.0` |
+| `RABBITMQ_ASYNC_CONNECT_TIMEOUT` | `connect_timeout` | `30.0` |
+
+### ResilientConnection
+
+| Parameter | Type | Description |
+|---|---|---|
+| `on_reconnect` | `Callable[[BlockingConnection], None]` | Channel re-creation hook |
+| `on_give_up` | `Callable[[Exception], None]` | Informational failure hook |
 
 ### AsyncResilientConnection
 
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `connect_timeout` | `float` | `30.0` | Startup connection timeout |
-| `on_reconnect` | `Callable[[], None]` | `None` | Reconnection notification |
-| `on_give_up` | `Callable[[Exception], None]` | `None` | Startup failure hook |
+| Parameter | Type | Description |
+|---|---|---|
+| `on_reconnect` | `Callable[[], None]` | Reconnection notification |
+| `on_give_up` | `Callable[[Exception], None]` | Startup failure hook |
 
 ---
 

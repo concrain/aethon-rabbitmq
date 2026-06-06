@@ -57,16 +57,13 @@ class ResilientConnection:
         self,
         config: ConnectionConfig,
         *,
-        max_retries: int = 10,
-        base_delay: float = 1.0,
-        max_delay: float = 60.0,
         on_reconnect: Callable[[pika.BlockingConnection], None] | None = None,
         on_give_up: Callable[[Exception], None] | None = None,
     ) -> None:
         self._config = config
-        self._max_retries = max_retries
-        self._base_delay = base_delay
-        self._max_delay = max_delay
+        self._max_retries = config.max_retries
+        self._base_delay = config.base_delay
+        self._max_delay = config.max_delay
         self._on_reconnect = on_reconnect
         self._on_give_up = on_give_up
         self._connection: pika.BlockingConnection | None = None

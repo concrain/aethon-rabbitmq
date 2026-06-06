@@ -11,7 +11,9 @@ from aethon.rabbitmq.config import ConnectionConfig
 from aethon.rabbitmq.resilient import ResilientConnection
 
 BAD_CONFIG = ConnectionConfig(
-    url="amqp://wrong:wrong@localhost:5673/", connection_timeout=5.0
+    url="amqp://wrong:wrong@localhost:5673/",
+    connection_timeout=5.0,
+    max_retries=3,
 )
 
 
@@ -24,7 +26,6 @@ class TestAuthFailure:
 
         conn = ResilientConnection(
             BAD_CONFIG,
-            max_retries=3,
             on_give_up=lambda exc: give_up_called.set(),
         )
 

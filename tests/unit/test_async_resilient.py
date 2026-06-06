@@ -71,10 +71,9 @@ class TestAsyncTimeout:
         async def slow_connect(*args: object, **kwargs: object) -> None:
             await asyncio.sleep(100)
 
+        cfg = ConnectionConfig(url=CONFIG.url, connect_timeout=0.1)
         with patch("aio_pika.connect_robust", side_effect=slow_connect):
-            resilient = AsyncResilientConnection(
-                CONFIG, connect_timeout=0.1
-            )
+            resilient = AsyncResilientConnection(cfg)
 
             with pytest.raises(asyncio.TimeoutError):
                 await resilient.connect()
@@ -85,10 +84,9 @@ class TestAsyncTimeout:
 
         give_up = MagicMock()
 
+        cfg = ConnectionConfig(url=CONFIG.url, connect_timeout=0.1)
         with patch("aio_pika.connect_robust", side_effect=slow_connect):
-            resilient = AsyncResilientConnection(
-                CONFIG, connect_timeout=0.1, on_give_up=give_up
-            )
+            resilient = AsyncResilientConnection(cfg, on_give_up=give_up)
 
             with pytest.raises(asyncio.TimeoutError):
                 await resilient.connect()

@@ -82,7 +82,8 @@ class TestReconnection:
             mock_conn,
         ]
 
-        resilient = ResilientConnection(CONFIG, max_retries=3, base_delay=0.1)
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=3, base_delay=0.1)
+        resilient = ResilientConnection(cfg)
         result = resilient.connection
 
         assert result is mock_conn
@@ -128,9 +129,10 @@ class TestReconnection:
             mock_conn,
         ]
 
-        resilient = ResilientConnection(
-            CONFIG, max_retries=5, base_delay=1.0, max_delay=10.0
+        cfg = ConnectionConfig(
+            url=CONFIG.url, max_retries=5, base_delay=1.0, max_delay=10.0
         )
+        resilient = ResilientConnection(cfg)
         resilient.connection
 
         delays = [call.args[0] for call in mock_sleep.call_args_list]
@@ -148,9 +150,10 @@ class TestReconnection:
         mock_conn.is_open = True
         mock_bc.side_effect = [*failures, mock_conn]
 
-        resilient = ResilientConnection(
-            CONFIG, max_retries=6, base_delay=1.0, max_delay=5.0
+        cfg = ConnectionConfig(
+            url=CONFIG.url, max_retries=6, base_delay=1.0, max_delay=5.0
         )
+        resilient = ResilientConnection(cfg)
         resilient.connection
 
         delays = [call.args[0] for call in mock_sleep.call_args_list]
@@ -163,7 +166,8 @@ class TestReconnection:
     ) -> None:
         mock_bc.side_effect = pika.exceptions.StreamLostError("fail")
 
-        resilient = ResilientConnection(CONFIG, max_retries=3, base_delay=0.1)
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=3, base_delay=0.1)
+        resilient = ResilientConnection(cfg)
 
         with pytest.raises(ConnectionError, match="Failed to connect after 3"):
             resilient.connection
@@ -176,9 +180,8 @@ class TestReconnection:
         mock_bc.side_effect = pika.exceptions.StreamLostError("fail")
 
         give_up = MagicMock()
-        resilient = ResilientConnection(
-            CONFIG, max_retries=2, base_delay=0.1, on_give_up=give_up
-        )
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=2, base_delay=0.1)
+        resilient = ResilientConnection(cfg, on_give_up=give_up)
 
         with pytest.raises(ConnectionError):
             resilient.connection
@@ -200,7 +203,8 @@ class TestTerminalExceptions:
             0, "bad creds"
         )
 
-        resilient = ResilientConnection(CONFIG, max_retries=5)
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=5)
+        resilient = ResilientConnection(cfg)
 
         with pytest.raises(pika.exceptions.AuthenticationError):
             resilient.connection
@@ -214,9 +218,8 @@ class TestTerminalExceptions:
         mock_bc.side_effect = pika.exceptions.AuthenticationError(0, "bad")
 
         give_up = MagicMock()
-        resilient = ResilientConnection(
-            CONFIG, max_retries=5, on_give_up=give_up
-        )
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=5)
+        resilient = ResilientConnection(cfg, on_give_up=give_up)
 
         with pytest.raises(pika.exceptions.AuthenticationError):
             resilient.connection
@@ -231,7 +234,8 @@ class TestTerminalExceptions:
             0, 0, 0, 0
         )
 
-        resilient = ResilientConnection(CONFIG, max_retries=5)
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=5)
+        resilient = ResilientConnection(cfg)
 
         with pytest.raises(pika.exceptions.IncompatibleProtocolError):
             resilient.connection
@@ -246,7 +250,8 @@ class TestTerminalExceptions:
             0, "denied"
         )
 
-        resilient = ResilientConnection(CONFIG, max_retries=5)
+        cfg = ConnectionConfig(url=CONFIG.url, max_retries=5)
+        resilient = ResilientConnection(cfg)
 
         with pytest.raises(pika.exceptions.ProbableAccessDeniedError):
             resilient.connection

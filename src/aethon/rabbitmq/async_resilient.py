@@ -37,12 +37,11 @@ class AsyncResilientConnection:
         self,
         config: ConnectionConfig,
         *,
-        connect_timeout: float = 30.0,
         on_reconnect: Callable[[], None] | None = None,
         on_give_up: Callable[[Exception], None] | None = None,
     ) -> None:
         self._config = config
-        self._connect_timeout = connect_timeout
+        self._connect_timeout = config.connect_timeout
         self._on_reconnect = on_reconnect
         self._on_give_up = on_give_up
         self._connection: aio_pika.abc.AbstractRobustConnection | None = None
