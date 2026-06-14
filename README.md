@@ -21,7 +21,7 @@ manager — three different reconnection strategies, three different failure mod
 ```bash
 cd infra/api/rabbitmq
 pixi install -e dev
-pixi run -e dev test       # 52 unit tests, 98% coverage
+pixi run -e dev test       # 84 unit tests, 100% coverage
 pixi run -e dev lint       # ruff
 pixi run -e dev typecheck  # pyright
 ```
