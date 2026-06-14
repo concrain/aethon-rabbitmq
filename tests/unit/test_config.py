@@ -152,3 +152,77 @@ class TestFromEnvTunables:
         # Default heartbeat is 60; env var should override
         assert cfg.heartbeat == 999
         assert cfg.heartbeat != 60
+
+
+class TestFromEnvDefaults:
+    """from_env() default fallback tests (Story 1.2).
+
+    Verifies: defaults when only RABBITMQ_URL is set, invalid env var type conversion.
+    """
+
+    def test_defaults_when_only_url_set(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """All tunables use dataclass defaults when no tunable env vars are set."""
+        monkeypatch.setenv("RABBITMQ_URL", "amqp://localhost/")
+        # Ensure no tunable env vars are set
+        for var in (
+            "RABBITMQ_HEARTBEAT",
+            "RABBITMQ_CONNECT_TIMEOUT",
+            "RABBITMQ_MAX_RETRIES",
+            "RABBITMQ_RETRY_BASE_DELAY",
+            "RABBITMQ_RETRY_MAX_DELAY",
+            "RABBITMQ_ASYNC_CONNECT_TIMEOUT",
+        ):
+            monkeypatch.delenv(var, raising=False)
+
+        cfg = ConnectionConfig.from_env()
+        assert cfg.url == "amqp://localhost/"
+        assert cfg.heartbeat == 60
+        assert cfg.connection_timeout == 5.0
+        assert cfg.max_retries == 10
+        assert cfg.base_delay == 1.0
+        assert cfg.max_delay == 60.0
+        assert cfg.connect_timeout == 30.0
+
+    def test_invalid_heartbeat_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Non-integer RABBITMQ_HEARTBEAT raises ValueError."""
+        monkeypatch.setenv("RABBITMQ_URL", "amqp://localhost/")
+        monkeypatch.setenv("RABBITMQ_HEARTBEAT", "not_a_number")
+        with pytest.raises(ValueError):
+            ConnectionConfig.from_env()
+
+    def test_invalid_connect_timeout_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Non-float RABBITMQ_CONNECT_TIMEOUT raises ValueError."""
+        monkeypatch.setenv("RABBITMQ_URL", "amqp://localhost/")
+        monkeypatch.setenv("RABBITMQ_CONNECT_TIMEOUT", "abc")
+        with pytest.raises(ValueError):
+            ConnectionConfig.from_env()
+
+    def test_invalid_max_retries_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Non-integer RABBITMQ_MAX_RETRIES raises ValueError."""
+        monkeypatch.setenv("RABBITMQ_URL", "amqp://localhost/")
+        monkeypatch.setenv("RABBITMQ_MAX_RETRIES", "xyz")
+        with pytest.raises(ValueError):
+            ConnectionConfig.from_env()
+
+    def test_invalid_retry_base_delay_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Non-float RABBITMQ_RETRY_BASE_DELAY raises ValueError."""
+        monkeypatch.setenv("RABBITMQ_URL", "amqp://localhost/")
+        monkeypatch.setenv("RABBITMQ_RETRY_BASE_DELAY", "bad")
+        with pytest.raises(ValueError):
+            ConnectionConfig.from_env()
+
+    def test_invalid_retry_max_delay_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Non-float RABBITMQ_RETRY_MAX_DELAY raises ValueError."""
+        monkeypatch.setenv("RABBITMQ_URL", "amqp://localhost/")
+        monkeypatch.setenv("RABBITMQ_RETRY_MAX_DELAY", "bad")
+        with pytest.raises(ValueError):
+            ConnectionConfig.from_env()
+
+    def test_invalid_async_connect_timeout_raises(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Non-float RABBITMQ_ASYNC_CONNECT_TIMEOUT raises ValueError."""
+        monkeypatch.setenv("RABBITMQ_URL", "amqp://localhost/")
+        monkeypatch.setenv("RABBITMQ_ASYNC_CONNECT_TIMEOUT", "bad")
+        with pytest.raises(ValueError):
+            ConnectionConfig.from_env()
