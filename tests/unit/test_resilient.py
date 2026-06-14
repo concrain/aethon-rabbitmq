@@ -415,3 +415,83 @@ class TestTerminalExceptions:
             resilient.connection
 
         assert mock_bc.call_count == 1
+
+
+class TestReconnectableExceptionsPublic:
+    """Public reconnectable_exceptions() includes OSError (line 46)."""
+
+    def test_reconnectable_includes_pika_and_os_error(self) -> None:
+        from aethon.rabbitmq.resilient import reconnectable_exceptions
+
+        result = reconnectable_exceptions()
+        # Must include OSError alongside pika reconnectable exceptions
+        assert OSError in result
+        # Must include at least one pika exception
+        assert pika.exceptions.StreamLostError in result
+        assert pika.exceptions.ConnectionClosedByBroker in result
+        assert pika.exceptions.AMQPHeartbeatTimeout in result
+        assert pika.exceptions.ConnectionBlockedTimeout in result
+        # Sanity: tuple with at least 5 members (4 pika + OSError)
+        assert len(result) >= 5
+
+
+class TestOnReconnectDoubleFault:
+    """on_reconnect double-fault where close() also raises (lines 110-111)."""
+
+    @patch("pika.BlockingConnection")
+    def test_on_reconnect_failure_close_also_raises(
+        self, mock_bc: MagicMock
+    ) -> None:
+        """When on_reconnect fails AND connection.close() also raises,
+        the original on_reconnect exception still propagates and
+        _connection is set to None."""
+        first_conn = MagicMock()
+        first_conn.is_open = True
+        second_conn = MagicMock()
+        second_conn.is_open = True
+        # Closing the second connection also fails
+        second_conn.close.side_effect = OSError("close failed too")
+        mock_bc.side_effect = [first_conn, second_conn]
+
+        def bad_callback(conn: object) -> None:
+            raise ValueError("channel setup failed")
+
+        resilient = ResilientConnection(CONFIG, on_reconnect=bad_callback)
+
+        # First access — initial connect
+        _ = resilient.connection
+
+        # Simulate connection death
+        first_conn.is_open = False
+
+        # Reconnect — on_reconnect fails, close also fails
+        with pytest.raises(ValueError, match="channel setup failed"):
+            _ = resilient.connection
+
+        # close() was attempted (even though it raised)
+        second_conn.close.assert_called_once()
+        # _connection reset to None despite close failure
+        assert resilient._connection is None
+
+
+class TestCloseExceptionSuppressed:
+    """close() when connection.close() raises (lines 181-182)."""
+
+    @patch("pika.BlockingConnection")
+    def test_close_suppresses_exception(self, mock_bc: MagicMock) -> None:
+        """close() swallows exceptions from connection.close() and sets
+        _connection to None."""
+        mock_conn = MagicMock()
+        mock_conn.is_open = True
+        mock_conn.close.side_effect = OSError("close failed")
+        mock_bc.return_value = mock_conn
+
+        resilient = ResilientConnection(CONFIG)
+        _ = resilient.connection
+
+        # close() should not raise even though connection.close() fails
+        resilient.close()
+
+        # _connection is set to None
+        assert resilient._connection is None
+        mock_conn.close.assert_called_once()
