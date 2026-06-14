@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- 21 new unit tests covering edge cases: async close exception, healthcheck
+  channel-close failures, terminal exception variants, reconnect double-fault,
+  env-var validation errors, config immutability, from_env override precedence
+- Tests: 63 -> 84, coverage: 96% -> 100%
+- Coverage gate raised to `--cov-fail-under=100`
+
 ## [0.2.0] — 2026-06-06
 
 ### Fixed
