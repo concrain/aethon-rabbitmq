@@ -156,3 +156,47 @@ class TestAsyncReconnectCallback:
         resilient._handle_reconnect(MagicMock())
 
         callback.assert_called_once_with()
+
+    async def test_handle_reconnect_schedules_async_callable(self) -> None:
+        """When on_reconnect is an async callable, _handle_reconnect schedules
+        the returned coroutine via asyncio.ensure_future (line 98)."""
+        marker: list[str] = []
+
+        async def async_callback() -> None:
+            marker.append("called")
+
+        resilient = AsyncResilientConnection(
+            CONFIG, on_reconnect=async_callback  # type: ignore[arg-type]
+        )
+        resilient._handle_reconnect(MagicMock())
+
+        # Let the scheduled task run
+        await asyncio.sleep(0)
+
+        assert marker == ["called"]
+
+
+class TestAsyncCloseExceptionSuppressed:
+    """close() when connection.close() raises (lines 105-106)."""
+
+    @patch("aio_pika.connect_robust")
+    async def test_close_suppresses_exception(
+        self, mock_connect: AsyncMock
+    ) -> None:
+        """close() swallows exceptions from connection.close() and sets
+        _connection to None."""
+        mock_conn = AsyncMock()
+        mock_conn.reconnect_callbacks = MagicMock()
+        mock_conn.reconnect_callbacks.add = MagicMock()
+        mock_conn.close = AsyncMock(side_effect=OSError("close failed"))
+        mock_connect.return_value = mock_conn
+
+        resilient = AsyncResilientConnection(CONFIG)
+        await resilient.connect()
+
+        # close() should not raise even though connection.close() fails
+        await resilient.close()
+
+        # _connection is set to None
+        assert resilient._connection is None
+        mock_conn.close.assert_awaited_once()
