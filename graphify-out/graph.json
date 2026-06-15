@@ -3035,9 +3035,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_sync_factory.py",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_sync_factory_py",
-      "target": "unit_test_sync_factory_testcreateconnection",
-      "confidence_score": 1.0
+      "target": "unit_test_sync_factory_testcreateconnection"
     },
     {
       "relation": "contains",
@@ -3045,9 +3045,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_sync_factory.py",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_sync_factory_py",
-      "target": "unit_test_sync_factory_test_creates_blocking_connection",
-      "confidence_score": 1.0
+      "target": "unit_test_sync_factory_test_creates_blocking_connection"
     },
     {
       "relation": "contains",
@@ -3055,9 +3055,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_sync_factory.py",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_sync_factory_py",
-      "target": "unit_test_sync_factory_testbuildparams",
-      "confidence_score": 1.0
+      "target": "unit_test_sync_factory_testbuildparams"
     },
     {
       "relation": "contains",
@@ -3065,9 +3065,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_sync_factory.py",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_sync_factory_py",
-      "target": "unit_test_sync_factory_testcreatechannel",
-      "confidence_score": 1.0
+      "target": "unit_test_sync_factory_testcreatechannel"
     },
     {
       "relation": "rationale_for",
@@ -3075,9 +3075,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_sync_factory.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_sync_factory_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_sync_factory_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_sync_factory_py"
     },
     {
       "relation": "method",
@@ -3489,9 +3489,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testresilientconnectionbasic",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testresilientconnectionbasic"
     },
     {
       "relation": "contains",
@@ -3499,9 +3499,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_connection_property_connects",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_connection_property_connects"
     },
     {
       "relation": "contains",
@@ -3509,9 +3509,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L35",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_connection_reuses_open",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_connection_reuses_open"
     },
     {
       "relation": "contains",
@@ -3519,9 +3519,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_context_manager",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_context_manager"
     },
     {
       "relation": "contains",
@@ -3529,9 +3529,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L58",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_close_sets_none",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_close_sets_none"
     },
     {
       "relation": "contains",
@@ -3539,9 +3539,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testreconnection",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testreconnection"
     },
     {
       "relation": "contains",
@@ -3549,9 +3549,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L75",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_reconnects_after_transient_failure",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_reconnects_after_transient_failure"
     },
     {
       "relation": "contains",
@@ -3559,9 +3559,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L94",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_on_reconnect_fires_on_stale_connection",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_on_reconnect_fires_on_stale_connection"
     },
     {
       "relation": "contains",
@@ -3569,9 +3569,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L120",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_exponential_backoff",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_exponential_backoff"
     },
     {
       "relation": "contains",
@@ -3579,9 +3579,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L143",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_max_delay_cap",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_max_delay_cap"
     },
     {
       "relation": "contains",
@@ -3589,9 +3589,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L164",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_max_retries_exhausted_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_max_retries_exhausted_raises"
     },
     {
       "relation": "contains",
@@ -3599,9 +3599,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L177",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_on_give_up_fires_on_exhaustion",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_on_give_up_fires_on_exhaustion"
     },
     {
       "relation": "contains",
@@ -3609,9 +3609,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L195",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testoserrorretry",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testoserrorretry"
     },
     {
       "relation": "contains",
@@ -3619,9 +3619,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L200",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_connection_refused_retries",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_connection_refused_retries"
     },
     {
       "relation": "contains",
@@ -3629,9 +3629,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L220",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_os_error_retries",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_os_error_retries"
     },
     {
       "relation": "contains",
@@ -3639,9 +3639,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L239",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_unknown_exception_fires_give_up_and_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_unknown_exception_fires_give_up_and_raises"
     },
     {
       "relation": "contains",
@@ -3649,9 +3649,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L254",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testonreconnectfailure",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testonreconnectfailure"
     },
     {
       "relation": "contains",
@@ -3659,9 +3659,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L258",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_on_reconnect_failure_closes_connection",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_on_reconnect_failure_closes_connection"
     },
     {
       "relation": "contains",
@@ -3669,9 +3669,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L287",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_on_reconnect_failure_allows_retry",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_on_reconnect_failure_allows_retry"
     },
     {
       "relation": "contains",
@@ -3679,9 +3679,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L319",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testterminalexceptionregression",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testterminalexceptionregression"
     },
     {
       "relation": "contains",
@@ -3689,9 +3689,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L330",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_auth_failure_no_retry_no_sleep_give_up_fires",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_auth_failure_no_retry_no_sleep_give_up_fires"
     },
     {
       "relation": "contains",
@@ -3699,9 +3699,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L353",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testterminalexceptions",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testterminalexceptions"
     },
     {
       "relation": "contains",
@@ -3709,9 +3709,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L357",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_auth_error_raises_immediately",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_auth_error_raises_immediately"
     },
     {
       "relation": "contains",
@@ -3719,9 +3719,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L373",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_on_give_up_fires_on_terminal",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_on_give_up_fires_on_terminal"
     },
     {
       "relation": "contains",
@@ -3729,9 +3729,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L388",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_incompatible_protocol_is_terminal",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_incompatible_protocol_is_terminal"
     },
     {
       "relation": "contains",
@@ -3739,9 +3739,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L404",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_probable_access_denied_is_terminal",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_probable_access_denied_is_terminal"
     },
     {
       "relation": "contains",
@@ -3749,9 +3749,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L420",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testreconnectableexceptionspublic",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testreconnectableexceptionspublic"
     },
     {
       "relation": "contains",
@@ -3759,9 +3759,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L438",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testonreconnectdoublefault",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testonreconnectdoublefault"
     },
     {
       "relation": "contains",
@@ -3769,9 +3769,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L442",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_on_reconnect_failure_close_also_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_on_reconnect_failure_close_also_raises"
     },
     {
       "relation": "contains",
@@ -3779,9 +3779,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L477",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testcloseexceptionsuppressed",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testcloseexceptionsuppressed"
     },
     {
       "relation": "contains",
@@ -3789,9 +3789,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L481",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_close_suppresses_exception",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_close_suppresses_exception"
     },
     {
       "relation": "rationale_for",
@@ -3799,9 +3799,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_resilient.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_resilient_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_resilient_py"
     },
     {
       "relation": "rationale_for",
@@ -4705,9 +4705,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_factory.py",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_factory_py",
-      "target": "unit_test_async_factory_testcreateasyncchannel",
-      "confidence_score": 1.0
+      "target": "unit_test_async_factory_testcreateasyncchannel"
     },
     {
       "relation": "rationale_for",
@@ -4715,9 +4715,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_factory.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_async_factory_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_factory_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_factory_py"
     },
     {
       "relation": "method",
@@ -4849,9 +4849,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_config.py",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_config_py",
-      "target": "unit_test_config_testconnectionconfig",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testconnectionconfig"
     },
     {
       "relation": "contains",
@@ -4859,9 +4859,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_config.py",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_config_py",
-      "target": "unit_test_config_testfromenv",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenv"
     },
     {
       "relation": "contains",
@@ -4869,9 +4869,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_config.py",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_config_py",
-      "target": "unit_test_config_testfromenvtunables",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables"
     },
     {
       "relation": "contains",
@@ -4879,9 +4879,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_config.py",
       "source_location": "L157",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_config_py",
-      "target": "unit_test_config_testfromenvdefaults",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults"
     },
     {
       "relation": "rationale_for",
@@ -4889,9 +4889,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_config.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_config_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_config_py"
     },
     {
       "relation": "method",
@@ -5454,9 +5454,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_testasyncresilientbasic",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasyncresilientbasic"
     },
     {
       "relation": "contains",
@@ -5464,9 +5464,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_connect_sets_connection",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_connect_sets_connection"
     },
     {
       "relation": "contains",
@@ -5474,9 +5474,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L40",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_async_context_manager",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_async_context_manager"
     },
     {
       "relation": "contains",
@@ -5484,9 +5484,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_close_sets_none",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_close_sets_none"
     },
     {
       "relation": "contains",
@@ -5494,9 +5494,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_testdoubleconnect",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testdoubleconnect"
     },
     {
       "relation": "contains",
@@ -5504,9 +5504,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_double_connect_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_double_connect_raises"
     },
     {
       "relation": "contains",
@@ -5514,9 +5514,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L86",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_testasynctimeout",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasynctimeout"
     },
     {
       "relation": "contains",
@@ -5524,9 +5524,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L117",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_testasyncreconnectcallback",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasyncreconnectcallback"
     },
     {
       "relation": "contains",
@@ -5534,9 +5534,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_reconnect_callback_registered",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_reconnect_callback_registered"
     },
     {
       "relation": "contains",
@@ -5544,9 +5544,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L138",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_no_callback_no_registration",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_no_callback_no_registration"
     },
     {
       "relation": "contains",
@@ -5554,9 +5554,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L179",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_testasynccloseexceptionsuppressed",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasynccloseexceptionsuppressed"
     },
     {
       "relation": "contains",
@@ -5564,9 +5564,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L183",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_close_suppresses_exception",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_close_suppresses_exception"
     },
     {
       "relation": "rationale_for",
@@ -5574,9 +5574,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_async_resilient.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_async_resilient_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_async_resilient_py"
     },
     {
       "relation": "method",
@@ -6065,9 +6065,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_health.py",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_health_py",
-      "target": "unit_test_health_testhealthresult",
-      "confidence_score": 1.0
+      "target": "unit_test_health_testhealthresult"
     },
     {
       "relation": "contains",
@@ -6075,9 +6075,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_health.py",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_health_py",
-      "target": "unit_test_health_testsynchealthcheck",
-      "confidence_score": 1.0
+      "target": "unit_test_health_testsynchealthcheck"
     },
     {
       "relation": "contains",
@@ -6085,9 +6085,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_health.py",
       "source_location": "L71",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_health_py",
-      "target": "unit_test_health_testasynchealthcheck",
-      "confidence_score": 1.0
+      "target": "unit_test_health_testasynchealthcheck"
     },
     {
       "relation": "rationale_for",
@@ -6095,9 +6095,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/unit/test_health.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_health_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_health_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_unit_test_health_py"
     },
     {
       "relation": "method",
@@ -6394,9 +6394,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/conftest.py",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_conftest_py",
-      "target": "integration_conftest_config",
-      "confidence_score": 1.0
+      "target": "integration_conftest_config"
     },
     {
       "relation": "contains",
@@ -6404,9 +6404,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/conftest.py",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_conftest_py",
-      "target": "integration_conftest_queue_name",
-      "confidence_score": 1.0
+      "target": "integration_conftest_queue_name"
     },
     {
       "relation": "rationale_for",
@@ -6414,9 +6414,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/conftest.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_conftest_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_conftest_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_conftest_py"
     },
     {
       "relation": "rationale_for",
@@ -6485,9 +6485,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_auth_failure.py",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_auth_failure_py",
-      "target": "integration_test_auth_failure_testauthfailure",
-      "confidence_score": 1.0
+      "target": "integration_test_auth_failure_testauthfailure"
     },
     {
       "relation": "rationale_for",
@@ -6495,9 +6495,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_auth_failure.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_auth_failure_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_auth_failure_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_auth_failure_py"
     },
     {
       "relation": "method",
@@ -6586,9 +6586,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_roundtrip.py",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_roundtrip_py",
-      "target": "integration_test_roundtrip_testsyncroundtrip",
-      "confidence_score": 1.0
+      "target": "integration_test_roundtrip_testsyncroundtrip"
     },
     {
       "relation": "contains",
@@ -6596,9 +6596,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_roundtrip.py",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_roundtrip_py",
-      "target": "integration_test_roundtrip_testasyncroundtrip",
-      "confidence_score": 1.0
+      "target": "integration_test_roundtrip_testasyncroundtrip"
     },
     {
       "relation": "rationale_for",
@@ -6606,9 +6606,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_roundtrip.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_roundtrip_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_roundtrip_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_roundtrip_py"
     },
     {
       "relation": "method",
@@ -6779,9 +6779,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_reconnection.py",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_reconnection_py",
-      "target": "integration_test_reconnection_kill_connections",
-      "confidence_score": 1.0
+      "target": "integration_test_reconnection_kill_connections"
     },
     {
       "relation": "contains",
@@ -6789,9 +6789,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_reconnection.py",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_reconnection_py",
-      "target": "integration_test_reconnection_testsyncreconnection",
-      "confidence_score": 1.0
+      "target": "integration_test_reconnection_testsyncreconnection"
     },
     {
       "relation": "contains",
@@ -6799,9 +6799,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_reconnection.py",
       "source_location": "L85",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_reconnection_py",
-      "target": "integration_test_reconnection_testasyncreconnection",
-      "confidence_score": 1.0
+      "target": "integration_test_reconnection_testasyncreconnection"
     },
     {
       "relation": "rationale_for",
@@ -6809,9 +6809,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/tests/integration/test_reconnection.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "integration_test_reconnection_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_reconnection_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_tests_integration_test_reconnection_py"
     },
     {
       "relation": "calls",
@@ -7024,9 +7024,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/async_resilient.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_async_resilient_py",
-      "target": "rabbitmq_async_resilient_asyncresilientconnection",
-      "confidence_score": 1.0
+      "target": "rabbitmq_async_resilient_asyncresilientconnection"
     },
     {
       "relation": "contains",
@@ -7034,9 +7034,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/async_resilient.py",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_async_resilient_py",
-      "target": "rabbitmq_async_resilient_connection",
-      "confidence_score": 1.0
+      "target": "rabbitmq_async_resilient_connection"
     },
     {
       "relation": "rationale_for",
@@ -7044,9 +7044,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/async_resilient.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_async_resilient_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_async_resilient_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_async_resilient_py"
     },
     {
       "relation": "method",
@@ -7246,9 +7246,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/config.py",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_config_py",
-      "target": "rabbitmq_config_connectionconfig",
-      "confidence_score": 1.0
+      "target": "rabbitmq_config_connectionconfig"
     },
     {
       "relation": "contains",
@@ -7256,9 +7256,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/config.py",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_config_py",
-      "target": "rabbitmq_config_from_env",
-      "confidence_score": 1.0
+      "target": "rabbitmq_config_from_env"
     },
     {
       "relation": "rationale_for",
@@ -7266,9 +7266,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/config.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_config_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_config_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_config_py"
     },
     {
       "relation": "rationale_for",
@@ -7326,9 +7326,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/health.py",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_health_py",
-      "target": "rabbitmq_health_healthresult",
-      "confidence_score": 1.0
+      "target": "rabbitmq_health_healthresult"
     },
     {
       "relation": "contains",
@@ -7336,9 +7336,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/health.py",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_health_py",
-      "target": "rabbitmq_health_healthcheck",
-      "confidence_score": 1.0
+      "target": "rabbitmq_health_healthcheck"
     },
     {
       "relation": "contains",
@@ -7346,9 +7346,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/health.py",
       "source_location": "L53",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_health_py",
-      "target": "rabbitmq_health_async_healthcheck",
-      "confidence_score": 1.0
+      "target": "rabbitmq_health_async_healthcheck"
     },
     {
       "relation": "rationale_for",
@@ -7356,9 +7356,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/health.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_health_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_health_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_health_py"
     },
     {
       "relation": "calls",
@@ -7458,9 +7458,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/__init__.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_init_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_init_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_init_py"
     },
     {
       "relation": "rationale_for",
@@ -7478,9 +7478,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/async_factory.py",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_async_factory_py",
-      "target": "rabbitmq_async_factory_create_async_channel",
-      "confidence_score": 1.0
+      "target": "rabbitmq_async_factory_create_async_channel"
     },
     {
       "relation": "rationale_for",
@@ -7488,9 +7488,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/async_factory.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_async_factory_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_async_factory_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_async_factory_py"
     },
     {
       "relation": "rationale_for",
@@ -7528,9 +7528,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/resilient.py",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_resilient_py",
-      "target": "rabbitmq_resilient_reconnectable_exceptions",
-      "confidence_score": 1.0
+      "target": "rabbitmq_resilient_reconnectable_exceptions"
     },
     {
       "relation": "contains",
@@ -7538,9 +7538,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/resilient.py",
       "source_location": "L49",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_resilient_py",
-      "target": "rabbitmq_resilient_terminal_exceptions",
-      "confidence_score": 1.0
+      "target": "rabbitmq_resilient_terminal_exceptions"
     },
     {
       "relation": "contains",
@@ -7548,9 +7548,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/resilient.py",
       "source_location": "L62",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_resilient_py",
-      "target": "rabbitmq_resilient_resilientconnection",
-      "confidence_score": 1.0
+      "target": "rabbitmq_resilient_resilientconnection"
     },
     {
       "relation": "contains",
@@ -7558,9 +7558,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/resilient.py",
       "source_location": "L88",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_resilient_py",
-      "target": "rabbitmq_resilient_connection",
-      "confidence_score": 1.0
+      "target": "rabbitmq_resilient_connection"
     },
     {
       "relation": "rationale_for",
@@ -7568,9 +7568,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/resilient.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_resilient_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_resilient_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_resilient_py"
     },
     {
       "relation": "calls",
@@ -7844,9 +7844,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/sync_factory.py",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_sync_factory_py",
-      "target": "rabbitmq_sync_factory_build_params",
-      "confidence_score": 1.0
+      "target": "rabbitmq_sync_factory_build_params"
     },
     {
       "relation": "contains",
@@ -7854,9 +7854,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/sync_factory.py",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_sync_factory_py",
-      "target": "rabbitmq_sync_factory_create_connection",
-      "confidence_score": 1.0
+      "target": "rabbitmq_sync_factory_create_connection"
     },
     {
       "relation": "contains",
@@ -7864,9 +7864,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/sync_factory.py",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_sync_factory_py",
-      "target": "rabbitmq_sync_factory_create_channel",
-      "confidence_score": 1.0
+      "target": "rabbitmq_sync_factory_create_channel"
     },
     {
       "relation": "rationale_for",
@@ -7874,9 +7874,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/src/aethon/rabbitmq/sync_factory.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_sync_factory_rationale_1",
-      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_sync_factory_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_rabbitmq_src_aethon_rabbitmq_sync_factory_py"
     },
     {
       "relation": "calls",
@@ -7985,9 +7985,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/rabbitmq/CHANGELOG.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_rabbitmq_changelog_md",
-      "target": "rabbitmq_changelog_changelog",
-      "confidence_score": 1.0
+      "target": "rabbitmq_changelog_changelog"
     },
     {
       "relation": "contains",
