@@ -3501,9 +3501,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L420",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testreconnectableexceptionspublic",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testreconnectableexceptionspublic"
     },
     {
       "relation": "contains",
@@ -3511,9 +3511,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L438",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testonreconnectdoublefault",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testonreconnectdoublefault"
     },
     {
       "relation": "contains",
@@ -3521,9 +3521,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L442",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_on_reconnect_failure_close_also_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_on_reconnect_failure_close_also_raises"
     },
     {
       "relation": "contains",
@@ -3531,9 +3531,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L477",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_testcloseexceptionsuppressed",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testcloseexceptionsuppressed"
     },
     {
       "relation": "contains",
@@ -3541,9 +3541,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L481",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_resilient_py",
-      "target": "unit_test_resilient_test_close_suppresses_exception",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_test_close_suppresses_exception"
     },
     {
       "relation": "rationale_for",
@@ -4037,9 +4037,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L423",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_resilient_testreconnectableexceptionspublic",
-      "target": "unit_test_resilient_testreconnectableexceptionspublic_test_reconnectable_includes_pika_and_os_error",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testreconnectableexceptionspublic_test_reconnectable_includes_pika_and_os_error"
     },
     {
       "relation": "rationale_for",
@@ -4047,9 +4047,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L421",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_resilient_rationale_421",
-      "target": "unit_test_resilient_testreconnectableexceptionspublic",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testreconnectableexceptionspublic"
     },
     {
       "relation": "uses",
@@ -4057,9 +4057,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L11",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_resilient_testreconnectableexceptionspublic",
-      "target": "rabbitmq_config_connectionconfig",
-      "confidence_score": 0.5
+      "target": "rabbitmq_config_connectionconfig"
     },
     {
       "relation": "uses",
@@ -4067,9 +4067,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L12",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_resilient_testreconnectableexceptionspublic",
-      "target": "rabbitmq_resilient_resilientconnection",
-      "confidence_score": 0.5
+      "target": "rabbitmq_resilient_resilientconnection"
     },
     {
       "relation": "rationale_for",
@@ -4077,9 +4077,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L439",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_resilient_rationale_439",
-      "target": "unit_test_resilient_testonreconnectdoublefault",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testonreconnectdoublefault"
     },
     {
       "relation": "uses",
@@ -4087,9 +4087,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L11",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_resilient_testonreconnectdoublefault",
-      "target": "rabbitmq_config_connectionconfig",
-      "confidence_score": 0.5
+      "target": "rabbitmq_config_connectionconfig"
     },
     {
       "relation": "uses",
@@ -4097,9 +4097,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L12",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_resilient_testonreconnectdoublefault",
-      "target": "rabbitmq_resilient_resilientconnection",
-      "confidence_score": 0.5
+      "target": "rabbitmq_resilient_resilientconnection"
     },
     {
       "relation": "rationale_for",
@@ -4107,9 +4107,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L478",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_resilient_rationale_478",
-      "target": "unit_test_resilient_testcloseexceptionsuppressed",
-      "confidence_score": 1.0
+      "target": "unit_test_resilient_testcloseexceptionsuppressed"
     },
     {
       "relation": "uses",
@@ -4117,9 +4117,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L11",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_resilient_testcloseexceptionsuppressed",
-      "target": "rabbitmq_config_connectionconfig",
-      "confidence_score": 0.5
+      "target": "rabbitmq_config_connectionconfig"
     },
     {
       "relation": "uses",
@@ -4127,9 +4127,9 @@
       "source_file": "tests/unit/test_resilient.py",
       "source_location": "L12",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_resilient_testcloseexceptionsuppressed",
-      "target": "rabbitmq_resilient_resilientconnection",
-      "confidence_score": 0.5
+      "target": "rabbitmq_resilient_resilientconnection"
     },
     {
       "relation": "contains",
@@ -4281,9 +4281,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_config_py",
-      "target": "unit_test_config_testfromenvtunables",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables"
     },
     {
       "relation": "contains",
@@ -4291,9 +4291,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L157",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_config_py",
-      "target": "unit_test_config_testfromenvdefaults",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults"
     },
     {
       "relation": "rationale_for",
@@ -4516,9 +4516,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L84",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_heartbeat_from_env",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_heartbeat_from_env"
     },
     {
       "relation": "method",
@@ -4526,9 +4526,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L90",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_connect_timeout_from_env",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_connect_timeout_from_env"
     },
     {
       "relation": "method",
@@ -4536,9 +4536,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_max_retries_from_env",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_max_retries_from_env"
     },
     {
       "relation": "method",
@@ -4546,9 +4546,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L102",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_retry_base_delay_from_env",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_retry_base_delay_from_env"
     },
     {
       "relation": "method",
@@ -4556,9 +4556,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L108",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_retry_max_delay_from_env",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_retry_max_delay_from_env"
     },
     {
       "relation": "method",
@@ -4566,9 +4566,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L114",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_async_connect_timeout_from_env",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_async_connect_timeout_from_env"
     },
     {
       "relation": "method",
@@ -4576,9 +4576,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L120",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_all_env_vars_together",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_all_env_vars_together"
     },
     {
       "relation": "method",
@@ -4586,9 +4586,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L137",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_kwargs_override_env_vars",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_kwargs_override_env_vars"
     },
     {
       "relation": "method",
@@ -4596,9 +4596,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L147",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "unit_test_config_testfromenvtunables_test_env_vars_beat_defaults",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_env_vars_beat_defaults"
     },
     {
       "relation": "rationale_for",
@@ -4606,9 +4606,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L79",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_79",
-      "target": "unit_test_config_testfromenvtunables",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables"
     },
     {
       "relation": "uses",
@@ -4616,9 +4616,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L7",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_config_testfromenvtunables",
-      "target": "rabbitmq_config_connectionconfig",
-      "confidence_score": 0.5
+      "target": "rabbitmq_config_connectionconfig"
     },
     {
       "relation": "rationale_for",
@@ -4626,9 +4626,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L121",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_121",
-      "target": "unit_test_config_testfromenvtunables_test_all_env_vars_together",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_all_env_vars_together"
     },
     {
       "relation": "rationale_for",
@@ -4636,9 +4636,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L138",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_138",
-      "target": "unit_test_config_testfromenvtunables_test_kwargs_override_env_vars",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_kwargs_override_env_vars"
     },
     {
       "relation": "rationale_for",
@@ -4646,9 +4646,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L148",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_148",
-      "target": "unit_test_config_testfromenvtunables_test_env_vars_beat_defaults",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvtunables_test_env_vars_beat_defaults"
     },
     {
       "relation": "method",
@@ -4656,9 +4656,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L163",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "unit_test_config_testfromenvdefaults_test_defaults_when_only_url_set",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_defaults_when_only_url_set"
     },
     {
       "relation": "method",
@@ -4666,9 +4666,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L186",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_heartbeat_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_heartbeat_raises"
     },
     {
       "relation": "method",
@@ -4676,9 +4676,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L193",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_connect_timeout_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_connect_timeout_raises"
     },
     {
       "relation": "method",
@@ -4686,9 +4686,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L200",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_max_retries_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_max_retries_raises"
     },
     {
       "relation": "method",
@@ -4696,9 +4696,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L207",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_base_delay_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_base_delay_raises"
     },
     {
       "relation": "method",
@@ -4706,9 +4706,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L214",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_max_delay_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_max_delay_raises"
     },
     {
       "relation": "method",
@@ -4716,9 +4716,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L221",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_async_connect_timeout_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_async_connect_timeout_raises"
     },
     {
       "relation": "rationale_for",
@@ -4726,9 +4726,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L158",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_158",
-      "target": "unit_test_config_testfromenvdefaults",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults"
     },
     {
       "relation": "uses",
@@ -4736,9 +4736,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L7",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_config_testfromenvdefaults",
-      "target": "rabbitmq_config_connectionconfig",
-      "confidence_score": 0.5
+      "target": "rabbitmq_config_connectionconfig"
     },
     {
       "relation": "rationale_for",
@@ -4746,9 +4746,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L164",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_164",
-      "target": "unit_test_config_testfromenvdefaults_test_defaults_when_only_url_set",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_defaults_when_only_url_set"
     },
     {
       "relation": "rationale_for",
@@ -4756,9 +4756,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L187",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_187",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_heartbeat_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_heartbeat_raises"
     },
     {
       "relation": "rationale_for",
@@ -4766,9 +4766,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L194",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_194",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_connect_timeout_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_connect_timeout_raises"
     },
     {
       "relation": "rationale_for",
@@ -4776,9 +4776,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L201",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_201",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_max_retries_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_max_retries_raises"
     },
     {
       "relation": "rationale_for",
@@ -4786,9 +4786,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L208",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_208",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_base_delay_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_base_delay_raises"
     },
     {
       "relation": "rationale_for",
@@ -4796,9 +4796,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L215",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_215",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_max_delay_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_retry_max_delay_raises"
     },
     {
       "relation": "rationale_for",
@@ -4806,9 +4806,9 @@
       "source_file": "tests/unit/test_config.py",
       "source_location": "L224",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_config_rationale_224",
-      "target": "unit_test_config_testfromenvdefaults_test_invalid_async_connect_timeout_raises",
-      "confidence_score": 1.0
+      "target": "unit_test_config_testfromenvdefaults_test_invalid_async_connect_timeout_raises"
     },
     {
       "relation": "contains",
@@ -4916,9 +4916,9 @@
       "source_file": "tests/unit/test_async_resilient.py",
       "source_location": "L179",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_testasynccloseexceptionsuppressed",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasynccloseexceptionsuppressed"
     },
     {
       "relation": "contains",
@@ -4926,9 +4926,9 @@
       "source_file": "tests/unit/test_async_resilient.py",
       "source_location": "L183",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_unit_test_async_resilient_py",
-      "target": "unit_test_async_resilient_test_close_suppresses_exception",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_test_close_suppresses_exception"
     },
     {
       "relation": "rationale_for",
@@ -5174,9 +5174,9 @@
       "source_file": "tests/unit/test_async_resilient.py",
       "source_location": "L160",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_async_resilient_testasyncreconnectcallback",
-      "target": "unit_test_async_resilient_testasyncreconnectcallback_test_handle_reconnect_schedules_async_callable",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasyncreconnectcallback_test_handle_reconnect_schedules_async_callable"
     },
     {
       "relation": "rationale_for",
@@ -5257,9 +5257,9 @@
       "source_file": "tests/unit/test_async_resilient.py",
       "source_location": "L161",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_async_resilient_rationale_161",
-      "target": "unit_test_async_resilient_testasyncreconnectcallback_test_handle_reconnect_schedules_async_callable",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasyncreconnectcallback_test_handle_reconnect_schedules_async_callable"
     },
     {
       "relation": "rationale_for",
@@ -5267,9 +5267,9 @@
       "source_file": "tests/unit/test_async_resilient.py",
       "source_location": "L180",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "unit_test_async_resilient_rationale_180",
-      "target": "unit_test_async_resilient_testasynccloseexceptionsuppressed",
-      "confidence_score": 1.0
+      "target": "unit_test_async_resilient_testasynccloseexceptionsuppressed"
     },
     {
       "relation": "uses",
@@ -5277,9 +5277,9 @@
       "source_file": "tests/unit/test_async_resilient.py",
       "source_location": "L10",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_async_resilient_testasynccloseexceptionsuppressed",
-      "target": "rabbitmq_async_resilient_asyncresilientconnection",
-      "confidence_score": 0.5
+      "target": "rabbitmq_async_resilient_asyncresilientconnection"
     },
     {
       "relation": "uses",
@@ -5287,9 +5287,9 @@
       "source_file": "tests/unit/test_async_resilient.py",
       "source_location": "L11",
       "weight": 0.8,
+      "confidence_score": 0.5,
       "source": "unit_test_async_resilient_testasynccloseexceptionsuppressed",
-      "target": "rabbitmq_config_connectionconfig",
-      "confidence_score": 0.5
+      "target": "rabbitmq_config_connectionconfig"
     },
     {
       "relation": "contains",
@@ -6847,9 +6847,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_changelog_changelog",
-      "target": "rabbitmq_changelog_unreleased",
-      "confidence_score": 1.0
+      "target": "rabbitmq_changelog_unreleased"
     },
     {
       "relation": "contains",
@@ -6877,9 +6877,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_changelog_unreleased",
-      "target": "rabbitmq_changelog_added",
-      "confidence_score": 1.0
+      "target": "rabbitmq_changelog_added"
     },
     {
       "relation": "contains",
@@ -6917,9 +6917,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_changelog_0_2_0_2026_06_06",
-      "target": "rabbitmq_changelog_added_28",
-      "confidence_score": 1.0
+      "target": "rabbitmq_changelog_added_28"
     },
     {
       "relation": "contains",
@@ -6927,9 +6927,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "rabbitmq_changelog_0_1_0_2026_06_05",
-      "target": "rabbitmq_changelog_added_36",
-      "confidence_score": 1.0
+      "target": "rabbitmq_changelog_added_36"
     },
     {
       "relation": "contains",
@@ -7213,5 +7213,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "7fd270d5ec5a73f594f4dead8dd4f67e1364f3aa"
+  "built_at_commit": "9f09842b5af25abaea7bd0cbcaeb8ae5daf0d480"
 }
