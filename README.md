@@ -19,7 +19,7 @@ manager — three different reconnection strategies, three different failure mod
 ## Local development
 
 ```bash
-cd infra/api/rabbitmq
+cd infra/sidecar/rabbitmq
 pixi install -e dev
 pixi run -e dev test       # 84 unit tests, 100% coverage
 pixi run -e dev lint       # ruff
