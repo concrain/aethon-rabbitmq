@@ -11,8 +11,8 @@ guard, snapshot).
 
 Every service that publishes or consumes RabbitMQ messages manages its own
 connection setup, reconnection, and health checks. Without `aethon-rabbitmq`,
-connection logic is duplicated across worker-consumer, webhook-receiver, and
-manager — three different reconnection strategies, three different failure modes.
+connection logic is duplicated across every consuming service — different
+reconnection strategies, different failure modes.
 
 ---
 
