@@ -1,3 +1,10 @@
+---
+module: infra/sidecar/rabbitmq
+type: library
+owner: god-node
+depends: [infra/sidecar/circuit-breaker]
+---
+
 # aethon-rabbitmq
 
 RabbitMQ connection management, channel lifecycle, and reconnection logic.
