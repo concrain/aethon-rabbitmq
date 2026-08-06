@@ -3,6 +3,7 @@ module: infra/sidecar/rabbitmq
 type: library
 owner: god-node
 depends: [infra/sidecar/circuit-breaker]
+last-verified: 2026-08-06
 ---
 
 # aethon-rabbitmq
