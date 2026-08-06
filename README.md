@@ -2,7 +2,7 @@
 module: infra/sidecar/rabbitmq
 type: library
 owner: god-node
-depends: [infra/sidecar/circuit-breaker]
+depends: []
 last-verified: 2026-08-06
 ---
 
@@ -21,6 +21,14 @@ Every service that publishes or consumes RabbitMQ messages manages its own
 connection setup, reconnection, and health checks. Without `aethon-rabbitmq`,
 connection logic is duplicated across every consuming service — different
 reconnection strategies, different failure modes.
+
+**Consumed by:** `aethon-chassis` re-exports every symbol in `__all__`
+(`ConnectionConfig`, `ResilientConnection`, `AsyncResilientConnection`,
+`create_connection`, `create_channel`, `create_async_channel`, `healthcheck`,
+`async_healthcheck`, `HealthResult`, `reconnectable_exceptions`) under its
+single-install namespace — see `infra/sidecar/chassis/src/aethon_chassis/__init__.py`.
+No other sidecar package imports `aethon.rabbitmq` directly, and this package
+has zero internal sidecar dependencies of its own (external-only: `pika`, `aio-pika`).
 
 ---
 
