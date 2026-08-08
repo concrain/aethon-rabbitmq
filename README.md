@@ -269,3 +269,6 @@ Run to refresh: `/graphify` in Claude Code from repo root.
 - HANDOFF-06: `brain/architecture/handoffs/HANDOFF-06-aethon-rabbitmq.md`
 - Phase doc: `brain/architecture/epics/HANDOFF-06-phases.md`
 - §22 SSOT — transport logic extracted per second-consumer rule
+
+
+Last verified: 2026-08-08
