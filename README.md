@@ -3,6 +3,7 @@ module: infra/sidecar/rabbitmq
 type: library
 owner: god-node
 depends: []
+related: [brain:rule:test-coverage-gates, brain:arch:service-contract]
 last-verified: 2026-08-06
 ---
 
