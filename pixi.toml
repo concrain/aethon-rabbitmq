@@ -26,8 +26,8 @@ twine = "==6.2.0"
 dev = { features = ["dev"], solve-group = "default" }
 
 [feature.dev.tasks]
-test = "pytest tests/unit/ -v --cov=aethon.rabbitmq --cov-report=term-missing --cov-fail-under=100"
-test-integration = "pytest tests/integration/ -v --cov=aethon.rabbitmq --cov-report=term-missing"
+test = "pytest tests/unit/ -v --cov=aethon.rabbitmq --cov-report=term-missing --cov-report=json --cov-fail-under=100"
+test-integration = "pytest tests/integration/ -v --cov=aethon.rabbitmq --cov-report=term-missing --cov-report=json"
 lint = "ruff check src/ tests/"
 lint-fix = "ruff check --fix src/ tests/"
 typecheck = "pyright src"
