@@ -4,7 +4,7 @@ type: library
 owner: god-node
 depends: []
 related: [brain:rule:test-coverage-gates, brain:arch:service-contract]
-last-verified: 2026-08-06
+last-verified: 2026-08-24T06:25:19Z
 ---
 
 # aethon-rabbitmq
@@ -272,4 +272,4 @@ Run to refresh: `/graphify` in Claude Code from repo root.
 - §22 SSOT — transport logic extracted per second-consumer rule
 
 
-Last verified: 2026-08-08
+Last verified: 2026-08-24
