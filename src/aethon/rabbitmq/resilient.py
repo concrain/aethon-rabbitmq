@@ -107,7 +107,7 @@ class ResilientConnection:
                 # are not set up. Close it so next access retries cleanly.
                 try:
                     self._connection.close()
-                except Exception:
+                except Exception:  # deliberate-suppress: best-effort cleanup after on_reconnect failure
                     pass
                 self._connection = None
                 raise
@@ -178,7 +178,7 @@ class ResilientConnection:
         if self._connection is not None and self._connection.is_open:
             try:
                 self._connection.close()
-            except Exception:
+            except Exception:  # deliberate-suppress: best-effort teardown on already-broken connection
                 pass
         self._connection = None
 

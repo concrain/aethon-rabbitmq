@@ -19,7 +19,7 @@ TEST_CONFIG = ConnectionConfig(url=TEST_URL, heartbeat=5, connection_timeout=5.0
 
 def _kill_connections() -> None:
     """Kill all connections on the test broker via rabbitmqctl."""
-    subprocess.run(
+    subprocess.run(  # deliberate-suppress: check=True raises CalledProcessError
         ["docker", "exec", "test-rmq", "rabbitmqctl", "close_all_connections", "test"],
         check=True,
         capture_output=True,
@@ -55,7 +55,7 @@ class TestSyncReconnection:
         time.sleep(1)  # allow close frame to arrive
         try:
             conn._connection.process_data_events(time_limit=0)  # type: ignore[union-attr]
-        except Exception:
+        except Exception:  # deliberate-suppress: force pika to see closed connection
             pass
 
         # Access .connection — sees is_open=False, triggers reconnection + on_reconnect

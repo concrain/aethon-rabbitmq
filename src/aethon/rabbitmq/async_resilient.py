@@ -102,7 +102,7 @@ class AsyncResilientConnection:
         if self._connection is not None:
             try:
                 await self._connection.close()
-            except Exception:
+            except Exception:  # deliberate-suppress: best-effort teardown on already-broken connection
                 pass
             self._connection = None
 
