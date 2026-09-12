@@ -7,7 +7,7 @@ name = "aethon-rabbitmq"
 version = "0.2.0"
 description = "RabbitMQ connection management, channel lifecycle, and reconnection logic"
 requires-python = "==3.13.*"
-dependencies = []
+dependencies = ["aethon-resilience"]
 
 [project.optional-dependencies]
 sync = ["pika>=1.3"]

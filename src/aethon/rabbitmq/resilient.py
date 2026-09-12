@@ -7,11 +7,12 @@ Lazy import — pika is imported at call time, not module load.
 from __future__ import annotations
 
 import logging
-import time
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:
     import pika
+
+from aethon_resilience import AllAttemptsFailedError, RetryPolicy, retry_sync
 
 from aethon.rabbitmq.config import ConnectionConfig
 
@@ -57,6 +58,32 @@ def _terminal_exceptions() -> tuple[type[Exception], ...]:
         pika.exceptions.IncompatibleProtocolError,
         pika.exceptions.ConnectionClosedByClient,
     )
+
+
+class _TerminalEscape(Exception):
+    """Wrapper to carry terminal/unknown exceptions through retry_sync.
+
+    retry_sync only retries exceptions matching retryable_exceptions.
+    Non-matching exceptions still get wrapped in AllAttemptsFailedError
+    (tenacity's reraise=False). This wrapper lets us identify them on
+    the other side and re-raise the original.
+    """
+
+    def __init__(self, original: Exception) -> None:
+        self.original = original
+        super().__init__(str(original))
+
+
+def _extract_cause(exc: AllAttemptsFailedError) -> Exception | None:
+    """Extract the real last exception from the retry error chain.
+
+    AllAttemptsFailedError wraps tenacity.RetryError which holds the
+    last Future via .last_attempt.
+    """
+    cause = exc.__cause__  # tenacity.RetryError
+    if cause is not None and hasattr(cause, "last_attempt"):
+        return cause.last_attempt.exception()  # type: ignore[union-attr]
+    return None
 
 
 class ResilientConnection:
@@ -115,63 +142,67 @@ class ResilientConnection:
         return self._connection
 
     def _connect(self) -> pika.BlockingConnection:
-        """Connect with retry logic and exception classification."""
+        """Connect with retry logic and exception classification.
+
+        Uses retry_sync for the retry loop. Terminal and unknown exceptions
+        are caught inside _attempt and wrapped in _TerminalEscape so they
+        propagate through retry_sync without being retried.
+        """
         import pika as _pika
 
         from aethon.rabbitmq.sync_factory import _build_params
 
         reconnectable = _reconnectable_exceptions()
         terminal = _terminal_exceptions()
+        retryable = (*reconnectable, OSError)
 
         params = _build_params(self._config)
 
-        last_exc: Exception | None = None
-
-        for attempt in range(self._max_retries):
+        def _attempt() -> _pika.BlockingConnection:
             try:
-                conn = _pika.BlockingConnection(params)
-                if attempt > 0:
-                    logger.info("Reconnected after %d attempts", attempt)
-                return conn
+                return _pika.BlockingConnection(params)
             except terminal as exc:
                 logger.error("Terminal connection error: %s", exc)
                 if self._on_give_up:
                     self._on_give_up(exc)
-                raise
-            except reconnectable as exc:
-                last_exc = exc
-            except OSError as exc:
-                # ConnectionRefusedError, ConnectionResetError, etc.
-                # Broker unreachable — transient, retry with backoff.
-                last_exc = exc
+                raise _TerminalEscape(exc) from exc
+            except retryable:
+                raise  # retry_sync will catch and retry these
             except Exception as exc:
-                # Unknown exception — fire on_give_up and re-raise.
+                # Unknown exception — fire on_give_up and escape.
                 logger.error("Unexpected connection error: %s", exc)
                 if self._on_give_up:
                     self._on_give_up(exc)
-                raise
+                raise _TerminalEscape(exc) from exc
 
-            delay = min(
-                self._base_delay * (2 ** attempt), self._max_delay
-            )
-            logger.warning(
-                "Connection attempt %d/%d failed: %s. "
-                "Retrying in %.1fs",
-                attempt + 1,
-                self._max_retries,
-                last_exc,
-                delay,
-            )
-            time.sleep(delay)
-
-        if self._on_give_up and last_exc:
-            self._on_give_up(last_exc)
-
-        msg = (
-            f"Failed to connect after {self._max_retries} attempts. "
-            f"Last error: {last_exc}"
+        policy = RetryPolicy(
+            max_attempts=self._max_retries,
+            wait_seconds=self._base_delay,
+            wait_max_seconds=self._max_delay,
+            retryable_exceptions=retryable,
         )
-        raise ConnectionError(msg)
+
+        try:
+            result = retry_sync(_attempt, policy=policy)
+            if result.attempts > 1:
+                logger.info("Reconnected after %d attempts", result.attempts - 1)
+            return result.value
+        except _TerminalEscape as exc:
+            # Terminal or unknown — on_give_up already fired in _attempt.
+            # tenacity re-raises non-retryable exceptions directly.
+            raise exc.original from exc
+        except AllAttemptsFailedError as exc:
+            # Genuine exhaustion of retryable attempts.
+            last_exc = _extract_cause(exc)
+
+            if self._on_give_up and last_exc:
+                self._on_give_up(last_exc)
+
+            msg = (
+                f"Failed to connect after {self._max_retries} attempts. "
+                f"Last error: {last_exc}"
+            )
+            raise ConnectionError(msg) from exc
 
     def close(self) -> None:
         """Close the connection if open."""

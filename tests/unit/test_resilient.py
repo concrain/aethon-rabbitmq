@@ -70,7 +70,7 @@ class TestResilientConnectionBasic:
 class TestReconnection:
     """Reconnection with backoff tests."""
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_reconnects_after_transient_failure(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -115,7 +115,7 @@ class TestReconnection:
         assert result is second_conn
         callback.assert_called_once_with(second_conn)
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_exponential_backoff(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -138,7 +138,7 @@ class TestReconnection:
         delays = [call.args[0] for call in mock_sleep.call_args_list]
         assert delays == [1.0, 2.0, 4.0]
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_max_delay_cap(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -159,7 +159,7 @@ class TestReconnection:
         delays = [call.args[0] for call in mock_sleep.call_args_list]
         assert all(d <= 5.0 for d in delays)
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_max_retries_exhausted_raises(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -172,7 +172,7 @@ class TestReconnection:
         with pytest.raises(ConnectionError, match="Failed to connect after 3"):
             resilient.connection
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_on_give_up_fires_on_exhaustion(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -195,7 +195,7 @@ class TestReconnection:
 class TestOSErrorRetry:
     """OS-level network errors retry with backoff (Phase 2 — L2)."""
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_connection_refused_retries(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -215,7 +215,7 @@ class TestOSErrorRetry:
         assert mock_bc.call_count == 2
         mock_sleep.assert_called_once()
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_os_error_retries(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -234,7 +234,7 @@ class TestOSErrorRetry:
         assert result is mock_conn
         assert mock_bc.call_count == 2
 
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_unknown_exception_fires_give_up_and_raises(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -325,7 +325,7 @@ class TestTerminalExceptionRegression:
     """
 
     @pytest.mark.timeout(10)
-    @patch("aethon.rabbitmq.resilient.time.sleep")
+    @patch("time.sleep")
     @patch("pika.BlockingConnection")
     def test_auth_failure_no_retry_no_sleep_give_up_fires(
         self, mock_bc: MagicMock, mock_sleep: MagicMock
@@ -495,3 +495,14 @@ class TestCloseExceptionSuppressed:
         # _connection is set to None
         assert resilient._connection is None
         mock_conn.close.assert_called_once()
+
+
+class TestExtractCauseFallback:
+    """_extract_cause returns None when cause has no last_attempt."""
+
+    def test_returns_none_when_no_cause(self) -> None:
+        from aethon_resilience import AllAttemptsFailedError
+        from aethon.rabbitmq.resilient import _extract_cause
+
+        exc = AllAttemptsFailedError("test")
+        assert _extract_cause(exc) is None

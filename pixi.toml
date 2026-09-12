@@ -8,6 +8,7 @@ python = "3.13.*"
 
 [pypi-dependencies]
 aethon-rabbitmq = { path = ".", editable = true }
+aethon-resilience = { path = "../resilience", editable = true }
 
 [feature.dev.pypi-dependencies]
 aethon-rabbitmq = { path = ".", editable = true, extras = ["all"] }
