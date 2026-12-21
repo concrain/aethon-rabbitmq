@@ -4,7 +4,7 @@ type: library
 owner: god-node
 depends: []
 related: [rules:rule:test-coverage-gates, knowledge:arch:service-contract]
-last-verified: 2026-09-14T04:09:58Z
+last-verified: 2026-12-21T12:02:22Z
 ---
 
 # aethon-rabbitmq

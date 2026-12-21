@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aethon-rabbitmq"
-version = "0.2.0"
+version = "0.2.1"
 description = "RabbitMQ connection management, channel lifecycle, and reconnection logic"
 requires-python = "==3.13.*"
 dependencies = ["aethon-resilience"]

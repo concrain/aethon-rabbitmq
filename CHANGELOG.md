@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-21
+
 ### Added
 
 - 21 new unit tests covering edge cases: async close exception, healthcheck
