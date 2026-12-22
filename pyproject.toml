@@ -3,6 +3,7 @@ requires = ["setuptools>=70", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
+license = "MIT"
 name = "aethon-rabbitmq"
 version = "0.2.1"
 description = "RabbitMQ connection management, channel lifecycle, and reconnection logic"

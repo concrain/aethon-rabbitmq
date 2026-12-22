@@ -273,3 +273,7 @@ Run to refresh: `/graphify` in Claude Code from repo root.
 
 
 Last verified: 2026-08-24
+
+## License
+
+MIT. See [LICENSE](LICENSE).
