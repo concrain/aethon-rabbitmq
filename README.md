@@ -63,7 +63,7 @@ flowchart TD
     conn -- dies --> cls{exception class}
     cls -- reconnectable --> back["back off · retry (max_retries)"] --> conn
     back -. new connection .-> hook["on_reconnect(conn) → recreate channels"]
-    cls -- terminal --> raise[raise: auth / protocol / closed by client]
+    cls -- terminal --> raise["raise · auth, protocol, closed by client"]
     which -- aio-pika --> arc["AsyncResilientConnection · connect_robust"]
     arc --> robust["RobustConnection + RobustChannel · auto-recover"]
 ```
